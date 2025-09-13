@@ -1,3 +1,4 @@
+import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:food_app/app/modules/home_screen/controllers/home_screen_controller.dart';
@@ -7,33 +8,55 @@ import 'package:google_fonts/google_fonts.dart';
 class HomeScreenView extends GetView<HomeScreenController> {
   @override
   Widget build(BuildContext context) {
+
+    List<Widget> navItems(int current) => [
+      Icon(Icons.home,     size: 30, color: current == 0 ? Colors.white : Colors.white70),
+      Icon(Icons.search,   size: 30, color: current == 1 ? Colors.white : Colors.white70),
+      Icon(Icons.add, size: 30, color: current == 2 ? Colors.white : Colors.white70),
+      Icon(Icons.settings, size: 30, color: current == 3 ? Colors.white : Colors.white70),
+      Icon(Icons.favorite,   size: 30, color: current == 4 ? Colors.white : Colors.white70),
+    ];
+
+
+
     return Scaffold(
       backgroundColor: Colors.grey[600],
       body: SafeArea(
-        child: Container(
-          margin: EdgeInsets.all(1.sp),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(17.sp),
-          ),
-          child: Column(
-            children: [
-              _Header(),
-              _SearchBar(),
-              // _buildCategories(),
-              //    _buildFoodGrid(),
-            ],
+        child: SizedBox(
+          width: 700.w,
+          height: 1400.h,
+          child: Container(
+          //  margin: EdgeInsets.all(1.sp),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(17.sp),
+            ),
+            child: Column(
+              children: [
+                _Header(),
+                _SearchBar(),
+                // _buildCategories(),
+                //    _buildFoodGrid(),
+              ],
+            ),
           ),
         ),
       ),
-      // bottomNavigationBar: _buildBottomNavBar(),
+      bottomNavigationBar: Obx(() => CurvedNavigationBar(
+        color: const Color(0xFFEF2A39),
+   //     backgroundColor: Colors.blue, // color behind the bar
+        height: 70,
+        index: controller.index.value,
+        items: navItems(controller.index.value),
+        onTap: controller.onTabChanged,
+      )),
     );
   }
 }
 
 Widget _Header() {
   return Container(
-    padding: EdgeInsets.all(20),
+  //  padding: EdgeInsets.all(20),
     child: Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -123,35 +146,4 @@ Widget _SearchBar() {
   );
 }
 
-// Widget _buildCategories() {
-//   return Container(
-//     height: 60,
-//     margin: EdgeInsets.symmetric(vertical: 10),
-//     child: Obx(() => ListView.builder(
-//       scrollDirection: Axis.horizontal,
-//       padding: EdgeInsets.symmetric(horizontal: 20),
-//       itemCount: controller.categories.length,
-//       itemBuilder: (context, index) {
-//         bool isSelected = controller.selectedCategoryIndex.value == index;
-//         return GestureDetector(
-//           onTap: () => controller.selectCategory(index),
-//           child: Container(
-//             margin: EdgeInsets.only(right: 15),
-//             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-//             decoration: BoxDecoration(
-//               color: isSelected ? Color(0xFFE53E3E) : Colors.grey[200],
-//               borderRadius: BorderRadius.circular(20),
-//             ),
-//             // child: Text(
-//             //   controller.categories[index],
-//             //   style: TextStyle(
-//             //     color: isSelected ? Colors.white : Colors.grey[700],
-//             //     fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-//             //   ),
-//             // ),
-//           ),
-//         );
-//       },
-//     )),
-//   );
-// }
+
