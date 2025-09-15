@@ -1,10 +1,9 @@
-
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../../../data/models/food_item.dart';
+
 class HomeScreenController extends GetxController {
   // current tab index
   final index = 2.obs;
@@ -20,11 +19,11 @@ class HomeScreenController extends GetxController {
 
   void onTabChanged(int i) => index.value = i;
 
-
   var selectedNavIndex = 0.obs;
   var selectedCategoryIndex = 0.obs;
   var searchText = ''.obs;
   var isSearching = false.obs;
+
   @override
   void onInit() {
     super.onInit();
@@ -33,31 +32,34 @@ class HomeScreenController extends GetxController {
     categories();
   }
 
-
   final categories = ['All', 'Combos', 'Sliders', 'Classic'].obs;
   final foodItems = <FoodItem>[].obs;
   final filteredItems = <FoodItem>[].obs;
-
 
   void loadFoodItems() {
     foodItems.assignAll([
       FoodItem(
         id: '1',
         name: 'Chee',
-        description: "Wendy's Burger",
+        description:
+            "The Cheeseburger Wendy's Burger is a classic fast food burger that packs a punch of flavor in every bite. Made with a juicy beef patty cooked to perfection, it's topped with melted American cheese, crispy lettuce, ripe tomato, and crunchy pickles.",
         image: 'assets/food_icon/1.png',
         rating: 4.9,
         price: 12.99,
+
         category: 'Classic',
+        deliveryTime: 15, // in minutes
       ),
       FoodItem(
         id: '2',
         name: 'Hamburger',
-        description: 'Veggie Burger',
+        description:
+            'Enjoy our delicious Hamburger Veggie Burger, made with a savory blend of fresh vegetables and herbs, topped with crisp lettuce, juicy tomatoes, and tangy pickles, all served on a soft, toasted bun. ',
         image: 'assets/food_icon/2.png',
         rating: 4.8,
         price: 10.99,
         category: 'Sliders',
+        deliveryTime: 15,
       ),
       FoodItem(
         id: '3',
@@ -67,6 +69,7 @@ class HomeScreenController extends GetxController {
         rating: 4.6,
         price: 11.99,
         category: 'Classic',
+        deliveryTime: 15,
       ),
       FoodItem(
         id: '4',
@@ -76,6 +79,7 @@ class HomeScreenController extends GetxController {
         rating: 4.5,
         price: 13.99,
         category: 'Combos',
+        deliveryTime: 15,
       ),
       FoodItem(
         id: '5',
@@ -85,6 +89,7 @@ class HomeScreenController extends GetxController {
         rating: 4.5,
         price: 13.99,
         category: 'Classic',
+        deliveryTime: 15,
       ),
       FoodItem(
         id: '5',
@@ -94,6 +99,7 @@ class HomeScreenController extends GetxController {
         rating: 4.5,
         price: 13.99,
         category: 'Classic',
+        deliveryTime: 15,
       ),
     ]);
   }
@@ -119,13 +125,21 @@ class HomeScreenController extends GetxController {
     if (selectedCategory == 'All' && searchText.value.isEmpty) {
       filteredItems.assignAll(foodItems);
     } else {
-      filteredItems.assignAll(foodItems.where((item) {
-        bool categoryMatch = selectedCategory == 'All' || item.category == selectedCategory;
-        bool searchMatch = searchText.value.isEmpty ||
-            item.name.toLowerCase().contains(searchText.value.toLowerCase()) ||
-            item.description.toLowerCase().contains(searchText.value.toLowerCase());
-        return categoryMatch && searchMatch;
-      }));
+      filteredItems.assignAll(
+        foodItems.where((item) {
+          bool categoryMatch =
+              selectedCategory == 'All' || item.category == selectedCategory;
+          bool searchMatch =
+              searchText.value.isEmpty ||
+              item.name.toLowerCase().contains(
+                searchText.value.toLowerCase(),
+              ) ||
+              item.description.toLowerCase().contains(
+                searchText.value.toLowerCase(),
+              );
+          return categoryMatch && searchMatch;
+        }),
+      );
     }
   }
 
@@ -137,6 +151,4 @@ class HomeScreenController extends GetxController {
       filterItems();
     }
   }
-
-
 }

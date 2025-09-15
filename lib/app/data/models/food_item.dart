@@ -6,6 +6,7 @@ class FoodItem {
   final double rating;
   final double price;
   final String category;
+  final int deliveryTime; // in minutes
  // final List <FoodDetails> relatedItems;
   bool isFavorite;
 
@@ -15,8 +16,10 @@ class FoodItem {
     required this.description,
     required this.image,
     required this.rating,
+    required this.deliveryTime,
     required this.price,
     required this.category,
     this.isFavorite = false,
   });
 }
+
