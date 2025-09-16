@@ -19,27 +19,27 @@ class HomeScreenView extends GetView<HomeScreenController> {
     List<Widget> navItems(int current) => [
       ImageIcon(
         const AssetImage('assets/navigationbar/home.png'),
-        size: 30,
+        size: 24,
         color: current == 0 ? Colors.white : Colors.white,
       ),
       ImageIcon(
         const AssetImage('assets/navigationbar/person.png'),
-        size: 30,
+        size: 24,
         color: current == 0 ? Colors.white : Colors.white,
       ),
       ImageIcon(
         const AssetImage('assets/navigationbar/add.png'),
-        size: 30,
+        size: 72,
         color: current == 2 ? Colors.white : Colors.white,
       ),
       ImageIcon(
         const AssetImage('assets/navigationbar/message.png'),
-        size: 30,
+        size: 24,
         color: current == 2 ? Colors.white : Colors.white,
       ),
       ImageIcon(
         const AssetImage('assets/navigationbar/heart.png'),
-        size: 30,
+        size: 24,
         color: current == 2 ? Colors.white : Colors.white,
       ),
     ];

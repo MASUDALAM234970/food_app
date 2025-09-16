@@ -36,13 +36,15 @@ class HomeScreenController extends GetxController {
   final foodItems = <FoodItem>[].obs;
   final filteredItems = <FoodItem>[].obs;
 
+  //get items => null;
+
   void loadFoodItems() {
     foodItems.assignAll([
       FoodItem(
         id: '1',
         name: 'Chee',
         description:
-            "The Cheeseburger Wendy's Burger is a classic fast food burger that packs a punch of flavor in every bite. Made with a juicy beef patty cooked to perfection, it's topped with melted American cheese, crispy lettuce, ripe tomato, and crunchy pickles.",
+            "The Cheeseburger Wendy's Burger is a classic fast food burger that packs a punch of flavor in every bite. Made with a juicy beef patty cooked to perfection ",
         image: 'assets/food_icon/1.png',
         rating: 4.9,
         price: 12.99,
@@ -111,6 +113,7 @@ class HomeScreenController extends GetxController {
 
   void selectNavItem(int index) {
     selectedNavIndex.value = index;
+    print('Selected nav item: $index');
   }
 
   void updateSearchText(String text) {
