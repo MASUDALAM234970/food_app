@@ -1,7 +1,11 @@
+import 'package:food_app/app/data/models/food_item.dart';
+import 'package:food_app/app/modules/food_details/bindings/food_details_binding.dart';
 import 'package:food_app/app/modules/home_screen/bindings/home_screen_binding.dart';
+import 'package:food_app/app/modules/home_screen/controllers/home_screen_controller.dart';
 import 'package:food_app/app/modules/home_screen/views/home_screen_view.dart';
 import 'package:get/get.dart';
 
+import '../modules/food_details/views/FoodDetailsScreen.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
 
@@ -24,5 +28,13 @@ class AppPages {
       page: () => HomeScreenView(),
       binding: HomeScreenBinding(),
     ),
+    GetPage(
+      name: _Paths.FOODDETAILS_SCREEEN, // keep same key you used in Get.toNamed
+      page: () =>  FoodDetailsScreen(),
+      binding: FoodDetailsBinding(),
+    ),
+
   ];
+
+
 }
