@@ -5,8 +5,9 @@ abstract class Routes {
   Routes._();
 
   static const SPLASH_SCREEN = _Paths.SPLASH_SCREEN;
-  static const HOME_SCREEN  = _Paths.HOME_SCREEN;
+  static const HOME_SCREEN = _Paths.HOME_SCREEN;
   static const FOODDETAILS_SCREEEN = _Paths.FOODDETAILS_SCREEEN;
+  static const PRODUCTDETAILS_SCREEEN = _Paths.PRODUCTDETAILS_SCREEEN;
 }
 
 abstract class _Paths {
@@ -15,4 +16,5 @@ abstract class _Paths {
   static const SPLASH_SCREEN = '/splash-screen';
   static const HOME_SCREEN = '/home';
   static const FOODDETAILS_SCREEEN = '/food-detail';
+  static const PRODUCTDETAILS_SCREEEN = '/food-product-details';
 }

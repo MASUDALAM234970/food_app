@@ -3,6 +3,8 @@ import 'package:food_app/app/modules/food_details/bindings/food_details_binding.
 import 'package:food_app/app/modules/home_screen/bindings/home_screen_binding.dart';
 import 'package:food_app/app/modules/home_screen/controllers/home_screen_controller.dart';
 import 'package:food_app/app/modules/home_screen/views/home_screen_view.dart';
+import 'package:food_app/app/modules/product_screen/bindings/product_screen_bindings.dart';
+import 'package:food_app/app/modules/product_screen/views/product_screen_views.dart';
 import 'package:get/get.dart';
 
 import '../modules/food_details/views/FoodDetailsScreen.dart';
@@ -30,11 +32,14 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.FOODDETAILS_SCREEEN, // keep same key you used in Get.toNamed
-      page: () =>  FoodDetailsScreen(),
+      page: () => FoodDetailsScreen(),
       binding: FoodDetailsBinding(),
     ),
+    GetPage(
+      name: _Paths.PRODUCTDETAILS_SCREEEN,
 
+      page: () => ProductScreenViews(),
+      binding: ProductScreenBindings(),
+    ),
   ];
-
-
 }

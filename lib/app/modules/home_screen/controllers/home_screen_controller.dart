@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:food_app/app/modules/product_screen/views/product_screen_views.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
@@ -10,14 +11,17 @@ class HomeScreenController extends GetxController {
 
   // optional: pages (replace with your real widgets)
   final pages = [
-    Center(child: Text('Home')),
-    Center(child: Text('Search')),
-    Center(child: Text('Favorites')),
-    Center(child: Text('Settings')),
-    Center(child: Text('Profile')),
+    //HomePage(),
+  //  SearchPage(),
+   // FavoritesPage(),
+   // SettingsPage(),
+   // ProfilePage(),
+    ProductScreenViews(),
   ];
 
-  void onTabChanged(int i) => index.value = i;
+  void onTabChanged(int i) => index.value = i ;
+
+
 
   var selectedNavIndex = 0.obs;
   var selectedCategoryIndex = 0.obs;
