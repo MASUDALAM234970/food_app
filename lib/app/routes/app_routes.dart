@@ -9,6 +9,7 @@ abstract class Routes {
   static const FOODDETAILS_SCREEEN = _Paths.FOODDETAILS_SCREEEN;
   static const PRODUCTDETAILS_SCREEEN = _Paths.PRODUCTDETAILS_SCREEEN;
   static const BOTTOM_NAVBAR = _Paths.BOTTOM_NAVBAR;
+  static const PAYMENT_SCREEN = _Paths.PAYMENT_SCREEN;
 }
 
 abstract class _Paths {
@@ -19,4 +20,5 @@ abstract class _Paths {
   static const FOODDETAILS_SCREEEN = '/food-detail';
   static const PRODUCTDETAILS_SCREEEN = '/food-product-details';
   static const BOTTOM_NAVBAR = '/navigation';
+  static const PAYMENT_SCREEN = '/payment-screen';
 }

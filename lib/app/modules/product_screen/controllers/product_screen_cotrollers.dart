@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../../../data/models/product_item.dart';
+import '../../../routes/app_pages.dart';
 class ProductScreenController extends GetxController {
   // Observables
   RxDouble spicyLevel = 0.8.obs;
@@ -90,13 +91,19 @@ class ProductScreenController extends GetxController {
   }
 
   void orderNow() {
-    Get.snackbar(
-      'Order Placed!',
-      'Your burger has been ordered for \$${totalPrice.toStringAsFixed(2)}',
-      backgroundColor: const Color(0xFFE53E3E),
-      colorText: Colors.white,
-      snackPosition: SnackPosition.BOTTOM,
-    );
+    // Get.snackbar(
+    //
+    //   'Order Placed!',
+    //   'Your burger has been ordered for \$${totalPrice.toStringAsFixed(2)}',
+    //   backgroundColor: const Color(0xFFE53E3E),
+    //   colorText: Colors.white,
+    //   snackPosition: SnackPosition.BOTTOM,
+    // );
+   // Get.toNamed(Routes.HOME_SCREEN);
+    Get.toNamed(Routes.PAYMENT_SCREEN);
+
+
+
   }
 }
 

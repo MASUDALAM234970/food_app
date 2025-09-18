@@ -65,75 +65,7 @@ class ProductScreenViews extends GetView<ProductScreenController> {
               ),
               SizedBox(height: 5.h),
 
-              SizedBox(
-                height: 100.h,
-                child: Obx(() {
-                  return ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: controller.toppings.length,
-                    itemBuilder: (context, index) {
-                      var top = controller.toppings[index];
-                      return SizedBox(
-                        width: 150.w,
-                        child: GestureDetector(
-                          onTap: () => controller.toggleTopping(index),
-                          // Toggle selection
-                          child: Column(
-                            children: [
-                              Container(
-                                width: 150.w,
-                                margin: EdgeInsets.symmetric(horizontal: 8.w),
-                                decoration: BoxDecoration(
-                                  color: Colors.black,
-                                  image: DecorationImage(
-                                    image: AssetImage(top.image),
-                                  ),
-                                ),
-                              ),
-                              Container(
-                                width: 150.w,
-                                height: 50.h,
-                                margin: EdgeInsets.symmetric(horizontal: 8.w),
-                                decoration: BoxDecoration(
-                                  color: Colors.black,
-                                  // Update UI on selection
-                                  borderRadius: BorderRadius.circular(12.r),
-                                ),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceAround,
-                                      children: [
-                                        Text(
-                                          top.name,
-                                          style: GoogleFonts.roboto(
-                                            fontSize: 12.sp,
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w500,
-                                          ),
-                                        ),
-                                        Text(
-                                          '+',
-                                          style: GoogleFonts.roboto(
-                                            fontSize: 18.sp,
-                                            color: Colors.red,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                }),
-              ),
+              Toppin(controller: controller),
 
               SizedBox(height: 0.h),
               // Side Options Section
@@ -146,73 +78,9 @@ class ProductScreenViews extends GetView<ProductScreenController> {
                 ),
               ),
               SizedBox(height: 10.h),
-              SizedBox(
-                height: 100.h,
-                child: Obx(() {
-                  return ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: controller.sideOptions.length,
-                    itemBuilder: (context, index) {
-                      var side = controller.sideOptions[index];
-                      return SizedBox(
-                        width: 150.w,
-                        child: GestureDetector(
-                          onTap: () => controller.toggleSideOption(index),
-                          // Toggle selection
-                          child: Container(
-                            margin: EdgeInsets.symmetric(horizontal: 8.w),
-                            decoration: BoxDecoration(
-                              color: side.isSelected
-                                  ? Colors.grey[200]
-                                  : Colors.white, // Update UI on selection
-                              borderRadius: BorderRadius.circular(12.r),
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Image.asset(
-                                  side.image,
-                                  // This will display the image from the path in `top.image`
-                                  height: 65.h,
-                                  // Adjust the height as per your requirement
-                                  width: 65.w,
-                                  // Adjust the width as per your requirement
-                                  fit: BoxFit
-                                      .cover, // You can change BoxFit based on your layout needs
-                                ),
 
-                                SizedBox(height: 2.h),
 
-                                Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    Text(
-                                      side.name,
-                                      style: GoogleFonts.roboto(
-                                        fontSize: 12.sp,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    Text(
-                                      '+',
-                                      style: GoogleFonts.roboto(
-                                        fontSize: 18.sp,
-                                        color: Colors.red,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                }),
-              ),
+              sideoption(controller: controller),
               SizedBox(height: 2.h),
               // Total and Order Button
               const Spacer(),
@@ -224,3 +92,7 @@ class ProductScreenViews extends GetView<ProductScreenController> {
     );
   }
 }
+
+
+
+
