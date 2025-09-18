@@ -9,6 +9,7 @@ import 'package:get/get.dart';
 
 import '../modules/food_details/views/FoodDetailsScreen.dart';
 import '../modules/home_screen/views/bottomnavbar_view.dart';
+import '../modules/product_screen/views/payment_screen_views.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
 
@@ -46,6 +47,11 @@ class AppPages {
       name: _Paths.BOTTOM_NAVBAR,
       page: () => const BottomnavbarView(),
       binding: HomeScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.PAYMENT_SCREEN,
+      page: () =>  PaymentScreenViews(),
+      binding:ProductScreenBindings(),
     ),
   ];
 }
