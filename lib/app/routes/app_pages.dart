@@ -8,6 +8,7 @@ import 'package:food_app/app/modules/product_screen/views/product_screen_views.d
 import 'package:get/get.dart';
 
 import '../modules/food_details/views/FoodDetailsScreen.dart';
+import '../modules/home_screen/views/bottomnavbar_view.dart';
 import '../modules/splash_screen/bindings/splash_screen_binding.dart';
 import '../modules/splash_screen/views/splash_screen_view.dart';
 
@@ -40,6 +41,11 @@ class AppPages {
 
       page: () => ProductScreenViews(),
       binding: ProductScreenBindings(),
+    ),
+    GetPage(
+      name: _Paths.BOTTOM_NAVBAR,
+      page: () => const BottomnavbarView(),
+      binding: HomeScreenBinding(),
     ),
   ];
 }

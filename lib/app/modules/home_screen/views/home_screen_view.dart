@@ -17,42 +17,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> navItems(int current) => [
-      ImageIcon(
-        const AssetImage('assets/navigationbar/home.png'),
-        size: 24,
-        color: current == 0 ? Colors.white : Colors.white,
-      ),
-      ImageIcon(
-        const AssetImage('assets/navigationbar/person.png'),
-        size: 24,
-        color: current == 0 ? Colors.white : Colors.white,
-      ),
-      GestureDetector(
-        onTap: () {
-          Get.toNamed(
-            Routes.PRODUCTDETAILS_SCREEEN,
 
-          );
-        },
-        child: ImageIcon(
-          const AssetImage('assets/navigationbar/add.png'),
-          size: 72,
-          color: current == 2 ? Colors.white : Colors.white,
-        ),
-      ),
-      ImageIcon(
-        const AssetImage('assets/navigationbar/message.png'),
-        size: 24,
-        color: current == 2 ? Colors.white : Colors.white,
-      ),
-      ImageIcon(
-        const AssetImage('assets/navigationbar/heart.png'),
-        size: 24,
-        color: current == 2 ? Colors.white : Colors.white,
-      ),
-    ];
-    //   final HomeScreenController controller = Get.put(HomeScreenController());
     return Scaffold(
       backgroundColor: Colors.grey[600],
       body: Container(
@@ -86,16 +51,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
             buildFoodGrid(controller),
           ],
         ),
-      ),
 
-      bottomNavigationBar: Obx(
-        () => CurvedNavigationBar(
-          color: const Color(0xFFEF2A39),
-          height: 70,
-          index: controller.index.value,
-          items: navItems(controller.index.value),
-          onTap: controller.onTabChanged,
-        ),
       ),
     );
   }

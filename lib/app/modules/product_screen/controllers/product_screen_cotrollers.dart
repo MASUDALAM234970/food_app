@@ -21,19 +21,19 @@ class ProductScreenController extends GetxController {
 
   void _initializeToppings() {
     toppings.addAll([
-      ToppingModel(name: 'Tomato', image: '🍅', price: 0.5, isSelected: true),
-      ToppingModel(name: 'Onions', image: '🧅', price: 0.3, isSelected: true),
-      ToppingModel(name: 'Pickles', image: '🥒', price: 0.4, isSelected: true),
-      ToppingModel(name: 'Bacons', image: '🥓', price: 1.2, isSelected: true),
+      ToppingModel(name: 'Tomato', image: 'assets/icons/tomoto.png',  isSelected: true),
+      ToppingModel(name: 'Onions', image: 'assets/icons/12.png',  isSelected: true),
+      ToppingModel(name: 'Pickles', image: 'assets/icons/13.png', isSelected: true),
+      ToppingModel(name: 'Bacons', image: 'assets/icons/14.png',  isSelected: true),
     ]);
   }
 
   void _initializeSideOptions() {
     sideOptions.addAll([
-      SideOptionModel(name: 'Fries', image: '🍟', price: 2.5, isSelected: true),
-      SideOptionModel(name: 'Coleslaw', image: '🥗', price: 1.8, isSelected: true),
-      SideOptionModel(name: 'Salad', image: '🥬', price: 2.0, isSelected: true),
-      SideOptionModel(name: 'Onion', image: '🧅', price: 0.8, isSelected: true),
+      SideOptionModel(name: 'Fries', image: 'assets/icons/21.png', price: 2.5, isSelected: true),
+      SideOptionModel(name: 'Coleslaw', image: 'assets/icons/22.png', price: 1.8, isSelected: true),
+      SideOptionModel(name: 'Salad', image: 'assets/icons/23.png', price: 2.0, isSelected: true),
+      SideOptionModel(name: 'Onion', image: 'assets/icons/24.png', price: 0.8, isSelected: true),
     ]);
   }
 
@@ -50,7 +50,7 @@ class ProductScreenController extends GetxController {
     // Add toppings price
     for (var topping in toppings) {
       if (topping.isSelected) {
-        total += topping.price * portion.value;
+      //  total += topping.price * portion.value;
       }
     }
 
