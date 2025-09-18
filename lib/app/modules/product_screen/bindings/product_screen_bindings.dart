@@ -5,5 +5,6 @@ class ProductScreenBindings extends Bindings {
   @override
   void dependencies() {
     Get.lazyPut<ProductScreenController>(() => ProductScreenController());
+
   }
 }

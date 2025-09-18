@@ -2,8 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:food_app/app/modules/product_screen/controllers/product_screen_cotrollers.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../../../data/models/product_item.dart';
+import '../widget/oderpayment.dart';
+import '../widget/portion.dart';
+import '../widget/rowburgarandimage.dart';
+import '../widget/sideoption.dart';
+import '../widget/toppings.dart';
+
+class Item {
+  final String imagePath;
+  final String name;
+
+  Item(this.imagePath, this.name);
+}
 
 class ProductScreenViews extends GetView<ProductScreenController> {
   @override
@@ -30,218 +43,184 @@ class ProductScreenViews extends GetView<ProductScreenController> {
         backgroundColor: Colors.white,
         elevation: 0,
       ),
-      body: SingleChildScrollView(
+      body: SizedBox(
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 10.h),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
-              SizedBox(height: 10.h),
+              SizedBox(height: 5.h),
               // Burger Image and Customization Text
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Image.asset(
-                    'assets/images/pngwing 12.png',
-                    height: 150.h,
-                    width: 150.w,
-                  ),
-                  SizedBox(width: 20.w),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          'Customize Your Burger to Your Tastes. Ultimate Experience',
-                          style: TextStyle(
-                            fontSize: 16.sp,
-                            color: Colors.black,
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                        SizedBox(height: 1.h),
-                        // Spicy Slider
-                            Text("data"),
-                            Text("data")
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: 20.h),
+              rowburgarandimage(controller: controller),
+
+              SizedBox(height: 1.h),
               // Toppings Section
               Text(
                 'Toppings',
                 style: TextStyle(
                   fontSize: 18.sp,
-                  color: Colors.white,
+                  color: Colors.black,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              SizedBox(height: 10.h),
-              Obx(
-                    () => Wrap(
-                  spacing: 10.w,
-                  runSpacing: 10.h,
-                  children: controller.toppings.asMap().entries.map((entry) {
-                    int index = entry.key;
-                    ToppingModel topping = entry.value;
-                    return GestureDetector(
-                      onTap: () => controller.toggleTopping(index),
-                      child: Container(
-                        width: 70.w,
-                        height: 80.h,
-                        decoration: BoxDecoration(
-                          color: topping.isSelected
-                              ? Colors.grey[800]
-                              : Colors.grey[900],
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              topping.image,
-                              style: TextStyle(fontSize: 24.sp),
-                            ),
-                            SizedBox(height: 5.h),
-                            Text(
-                              topping.name,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: Colors.white,
+              SizedBox(height: 5.h),
+
+              SizedBox(
+                height: 100.h,
+                child: Obx(() {
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: controller.toppings.length,
+                    itemBuilder: (context, index) {
+                      var top = controller.toppings[index];
+                      return SizedBox(
+                        width: 150.w,
+                        child: GestureDetector(
+                          onTap: () => controller.toggleTopping(index),
+                          // Toggle selection
+                          child: Column(
+                            children: [
+                              Container(
+                                width: 150.w,
+                                margin: EdgeInsets.symmetric(horizontal: 8.w),
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  image: DecorationImage(
+                                    image: AssetImage(top.image),
+                                  ),
+                                ),
                               ),
-                            ),
-                            if (topping.isSelected)
-                              Icon(
-                                Icons.check_circle,
-                                color: Colors.green,
-                                size: 16.sp,
+                              Container(
+                                width: 150.w,
+                                height: 50.h,
+                                margin: EdgeInsets.symmetric(horizontal: 8.w),
+                                decoration: BoxDecoration(
+                                  color: Colors.black,
+                                  // Update UI on selection
+                                  borderRadius: BorderRadius.circular(12.r),
+                                ),
+                                child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceAround,
+                                      children: [
+                                        Text(
+                                          top.name,
+                                          style: GoogleFonts.roboto(
+                                            fontSize: 12.sp,
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                        Text(
+                                          '+',
+                                          style: GoogleFonts.roboto(
+                                            fontSize: 18.sp,
+                                            color: Colors.red,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
-                          ],
+                            ],
+                          ),
                         ),
-                      ),
-                    );
-                  }).toList(),
-                ),
+                      );
+                    },
+                  );
+                }),
               ),
-              SizedBox(height: 20.h),
+
+              SizedBox(height: 0.h),
               // Side Options Section
               Text(
                 'Side options',
                 style: TextStyle(
                   fontSize: 18.sp,
-                  color: Colors.white,
+                  color: Colors.black,
                   fontWeight: FontWeight.w600,
                 ),
               ),
               SizedBox(height: 10.h),
-              Obx(
-                    () => Wrap(
-                  spacing: 10.w,
-                  runSpacing: 10.h,
-                  children: controller.sideOptions.asMap().entries.map((entry) {
-                    int index = entry.key;
-                    SideOptionModel side = entry.value;
-                    return GestureDetector(
-                      onTap: () => controller.toggleSideOption(index),
-                      child: Container(
-                        width: 70.w,
-                        height: 80.h,
-                        decoration: BoxDecoration(
-                          color: side.isSelected
-                              ? Colors.grey[800]
-                              : Colors.grey[900],
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              side.image,
-                              style: TextStyle(fontSize: 24.sp),
+              SizedBox(
+                height: 100.h,
+                child: Obx(() {
+                  return ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: controller.sideOptions.length,
+                    itemBuilder: (context, index) {
+                      var side = controller.sideOptions[index];
+                      return SizedBox(
+                        width: 150.w,
+                        child: GestureDetector(
+                          onTap: () => controller.toggleSideOption(index),
+                          // Toggle selection
+                          child: Container(
+                            margin: EdgeInsets.symmetric(horizontal: 8.w),
+                            decoration: BoxDecoration(
+                              color: side.isSelected
+                                  ? Colors.grey[200]
+                                  : Colors.white, // Update UI on selection
+                              borderRadius: BorderRadius.circular(12.r),
                             ),
-                            SizedBox(height: 5.h),
-                            Text(
-                              side.name,
-                              style: TextStyle(
-                                fontSize: 12.sp,
-                                color: Colors.white,
-                              ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Image.asset(
+                                  side.image,
+                                  // This will display the image from the path in `top.image`
+                                  height: 65.h,
+                                  // Adjust the height as per your requirement
+                                  width: 65.w,
+                                  // Adjust the width as per your requirement
+                                  fit: BoxFit
+                                      .cover, // You can change BoxFit based on your layout needs
+                                ),
+
+                                SizedBox(height: 2.h),
+
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceAround,
+                                  children: [
+                                    Text(
+                                      side.name,
+                                      style: GoogleFonts.roboto(
+                                        fontSize: 12.sp,
+                                        color: Colors.black,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    Text(
+                                      '+',
+                                      style: GoogleFonts.roboto(
+                                        fontSize: 18.sp,
+                                        color: Colors.red,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
                             ),
-                            if (side.isSelected)
-                              Icon(
-                                Icons.check_circle,
-                                color: Colors.green,
-                                size: 16.sp,
-                              ),
-                          ],
-                        ),
-                      ),
-                    );
-                  }).toList(),
-                ),
-              ),
-              SizedBox(height: 20.h),
-              // Total and Order Button
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Total',
-                        style: TextStyle(
-                          fontSize: 16.sp,
-                          color: Colors.grey,
-                        ),
-                      ),
-                      Obx(
-                            () => Text(
-                          '\$${controller.totalPrice.toStringAsFixed(2)}',
-                          style: TextStyle(
-                            fontSize: 24.sp,
-                            fontWeight: FontWeight.bold,
-                            color: const Color(0xFFE53E3E),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  ElevatedButton(
-                    onPressed: controller.orderNow,
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFFE53E3E),
-                      padding: EdgeInsets.symmetric(
-                        horizontal: 20.w,
-                        vertical: 12.h,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8.r),
-                      ),
-                      elevation: 0,
-                    ),
-                    child: Text(
-                      'ORDER NOW',
-                      style: TextStyle(
-                        fontSize: 16.sp,
-                        fontWeight: FontWeight.w600,
-                        color: Colors.white,
-                      ),
-                    ),
-                  ),
-                ],
+                      );
+                    },
+                  );
+                }),
               ),
+              SizedBox(height: 2.h),
+              // Total and Order Button
+              const Spacer(),
+              oderpayment(controller: controller),
             ],
           ),
         ),
       ),
     );
   }
-
-
 }
-
-

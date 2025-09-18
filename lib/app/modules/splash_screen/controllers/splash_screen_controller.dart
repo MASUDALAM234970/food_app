@@ -13,7 +13,7 @@ class SplashScreenController extends GetxController {
 
 
     Future.delayed(const Duration(seconds: 5), () {
-      Get.offAllNamed(Routes.HOME_SCREEN);
+      Get.offAllNamed(Routes.BOTTOM_NAVBAR);
     });
   }
 

@@ -36,6 +36,7 @@ dependencies:
   flutter_screenutil: ^5.9.3
   cupertino_icons: ^1.0.8
   curved_navigation_bar: ^1.0.6
+  scroll_snap_list: ^0.9.1
 
 
 dev_dependencies:
@@ -67,6 +68,7 @@ flutter:
     - assets/images/
     - assets/food_icon/
     - assets/navigationbar/
+    - assets/icons/
 
 
   # An image asset can refer to one or more resolution-specific "variants", see
