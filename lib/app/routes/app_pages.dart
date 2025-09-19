@@ -9,6 +9,8 @@ import 'package:food_app/app/modules/profile_screen/bindings/profile_screen_bind
 import 'package:food_app/app/modules/profile_screen/views/profile_screen_views.dart';
 import 'package:get/get.dart';
 
+import '../modules/chatboat_screen/bindings/chat_screen_binding.dart';
+import '../modules/chatboat_screen/views/chat_screen_views.dart';
 import '../modules/food_details/views/FoodDetailsScreen.dart';
 import '../modules/home_screen/views/bottomnavbar_view.dart';
 import '../modules/product_screen/views/payment_screen_views.dart';
@@ -59,6 +61,11 @@ class AppPages {
       name: _Paths.PROFILE_SCREEN,
       page: () => ProfileScreenViews(),
       binding: ProfileScreenBinding(),
+    ),
+    GetPage(
+      name: _Paths.CUSTOMER_SUPPORT,
+      page: () => CustomerSupportView(),
+      binding: CustomerSupportBinding(),
     ),
   ];
 }
