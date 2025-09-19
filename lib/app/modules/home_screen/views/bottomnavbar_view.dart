@@ -19,10 +19,11 @@ class BottomnavbarView extends GetView<BottomNavController> {
         color: current == 0 ? Colors.white : Colors.white,
       ),
       ImageIcon(
-        const AssetImage('assets/navigationbar/person.png'),
+        const AssetImage('assets/navigationbar/heart.png'),
         size: 24,
-        color: current == 1 ? Colors.white : Colors.white,
+        color: current == 4 ? Colors.white : Colors.white,
       ),
+
     ImageIcon(
           const AssetImage('assets/navigationbar/add.png'),
           size: 50,
@@ -35,9 +36,9 @@ class BottomnavbarView extends GetView<BottomNavController> {
         color: current == 3 ? Colors.white : Colors.white,
       ),
       ImageIcon(
-        const AssetImage('assets/navigationbar/heart.png'),
+        const AssetImage('assets/navigationbar/person.png'),
         size: 24,
-        color: current == 4 ? Colors.white : Colors.white,
+        color: current == 1 ? Colors.white : Colors.white,
       ),
     ];
 

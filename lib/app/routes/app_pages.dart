@@ -5,6 +5,8 @@ import 'package:food_app/app/modules/home_screen/controllers/home_screen_control
 import 'package:food_app/app/modules/home_screen/views/home_screen_view.dart';
 import 'package:food_app/app/modules/product_screen/bindings/product_screen_bindings.dart';
 import 'package:food_app/app/modules/product_screen/views/product_screen_views.dart';
+import 'package:food_app/app/modules/profile_screen/bindings/profile_screen_binding.dart';
+import 'package:food_app/app/modules/profile_screen/views/profile_screen_views.dart';
 import 'package:get/get.dart';
 
 import '../modules/food_details/views/FoodDetailsScreen.dart';
@@ -50,8 +52,13 @@ class AppPages {
     ),
     GetPage(
       name: _Paths.PAYMENT_SCREEN,
-      page: () =>  PaymentScreenViews(),
-      binding:ProductScreenBindings(),
+      page: () => PaymentScreenViews(),
+      binding: ProductScreenBindings(),
+    ),
+    GetPage(
+      name: _Paths.PROFILE_SCREEN,
+      page: () => ProfileScreenViews(),
+      binding: ProfileScreenBinding(),
     ),
   ];
 }
