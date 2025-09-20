@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:food_app/app/modules/product_screen/widget/portion.dart';
@@ -56,12 +57,16 @@ class rowburgarandimage extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.only(left: 10, top: 0),
-                  child: Text(
-                    'to Your Tastes. Ultimate ',
-                    style: GoogleFonts.roboto(
-                      fontSize: 12.sp,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w500,
+                  child: FadeIn(
+                    duration: const Duration(milliseconds: 80),
+                    delay: Duration(microseconds: 1200),
+                    child: Text(
+                      'to Your Tastes. Ultimate ',
+                      style: GoogleFonts.roboto(
+                        fontSize: 12.sp,
+                        color: Colors.black,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
                   ),
                 ),

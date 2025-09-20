@@ -40,7 +40,7 @@ Widget buildPriceOrderSection(FoodItem item) {
             style: TextStyle(
               fontSize: 16.sp,
               fontWeight: FontWeight.w700,
-              color: Colors.white,
+              color: Colors.black,
             ),
           ),
         ),
