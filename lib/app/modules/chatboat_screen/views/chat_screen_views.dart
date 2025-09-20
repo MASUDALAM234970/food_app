@@ -12,248 +12,315 @@ class CustomerSupportView extends GetView<CustomerSupportController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey[100],
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back, color: Colors.black),
+          icon: const Icon(Icons.arrow_back, color: Colors.black),
           onPressed: () => Get.back(),
         ),
-        title: Text(
-          'Customer support',
-          style: GoogleFonts.roboto(
-            color: Colors.black,
-            fontSize: 18.sp,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
+
+        // title: Text(
+        //   'Customer support',
+        //   style: GoogleFonts.roboto(
+        //     color: Colors.black,
+        //     fontSize: 18.sp,
+        //     fontWeight: FontWeight.w500,
+        //   ),
+        // ),
         actions: [
           IconButton(
-            icon: Icon(Icons.more_horiz, color: Colors.black),
+            icon: const ImageIcon(
+              AssetImage("assets/images/chat_bar.png"),
+              color: Color(0xFF3C2F2F),
+            ),
             onPressed: () {},
           ),
         ],
       ),
       body: Column(
+
         children: [
+          // Messages list
           Expanded(
-            child: Obx(() => ListView.builder(
-              padding: EdgeInsets.all(16.w),
-              itemCount: controller.messages.length,
-              itemBuilder: (context, index) {
-                final message = controller.messages[index];
-                return _buildMessageBubble(message);
-              },
-            )),
-          ),
-          Obx(() => controller.isTyping.value
-              ? _buildTypingIndicator()
-              : SizedBox.shrink()),
-          _buildMessageInput(),
-        ],
-      ),
-    );
-  }
+            child: Obx(() {
+              // Ensure we scroll after every rebuild
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                controller.scrollToBottom();
+              });
 
-  Widget _buildMessageBubble(MessageModel message) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 16.h),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Show receiver's avatar (left side for support)
-          if (!message.isUser)
-            Padding(
-              padding: EdgeInsets.only(right: 8.w),
-              child: CircleAvatar(
-                radius: 20.r,
-                backgroundImage: NetworkImage('https://via.placeholder.com/40'), // Support avatar
-                backgroundColor: Colors.grey[800],
-                child: const Icon(Icons.support_agent, color: Colors.white, size: 20),
-              ),
-            ),
+              return ListView.builder(
+                controller: controller.scrollController,
+                // NEW: attach controller
+                padding: EdgeInsets.all(16.w),
+                itemCount: controller.messages.length,
+                itemBuilder: (context, index) {
+                  final MessageModel message = controller.messages[index];
+                  final bool isUser = message.isUser;
 
-          // Message bubble with flexible width
-          Flexible(
-            child: Column(
-              crossAxisAlignment: message.isUser
-                  ? CrossAxisAlignment.end
-                  : CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: 12.w,
-                    vertical: 10.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: message.isUser
-                        ? Color(0xFFFF4444) // User's message bubble color
-                        : Colors.white,   // Support's message bubble color
-                    borderRadius: BorderRadius.circular(20.r),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.05),
-                        blurRadius: 5,
-                        offset: Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                  child: Text(
-                    message.text,
-                    style: GoogleFonts.roboto(
-                      color: message.isUser ? Colors.white : Colors.black,
-                      fontSize: 14.sp,
-                      fontWeight: FontWeight.w400,
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 16.h),
+                    child: Row(
+                      mainAxisAlignment: isUser
+                          ? MainAxisAlignment.end
+                          : MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: isUser
+                          // ---------- USER MESSAGE: right side ----------
+                          ? [
+                              Flexible(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.end,
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 12.w,
+                                        vertical: 10.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFF4444),
+                                        borderRadius: BorderRadius.circular(
+                                          20.r,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(
+                                              0.05,
+                                            ),
+                                            blurRadius: 5,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Text(
+                                        message.text,
+                                        style: GoogleFonts.roboto(
+                                          color: Colors.white,
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4.h),
+                                    Obx(
+                                      () => Text(
+                                        message.timeAgo.value,
+                                        style: GoogleFonts.roboto(
+                                          color: Colors.grey[500],
+                                          fontSize: 11.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(width: 8.w),
+                              CircleAvatar(
+                                radius: 20.r,
+                                backgroundImage: message.userAvatar != null
+                                    ? AssetImage(message.userAvatar!)
+                                    : null,
+                                backgroundColor: Colors.grey[300],
+                                child: message.userAvatar == null
+                                    ? Icon(
+                                        Icons.person,
+                                        color: Colors.white,
+                                        size: 22.sp,
+                                      )
+                                    : null,
+                              ),
+                            ]
+                          // ---------- SUPPORT MESSAGE: left side ----------
+                          : [
+                              CircleAvatar(
+                                radius: 20.r,
+                                backgroundImage: const NetworkImage(
+                                  'https://via.placeholder.com/40',
+                                ),
+                                backgroundColor: Colors.grey[800],
+                                child: const Icon(
+                                  Icons.support_agent,
+                                  color: Colors.white,
+                                  size: 20,
+                                ),
+                              ),
+                              SizedBox(width: 8.w),
+                              Flexible(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Container(
+                                      padding: EdgeInsets.symmetric(
+                                        horizontal: 12.w,
+                                        vertical: 10.h,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white,
+                                        borderRadius: BorderRadius.circular(
+                                          20.r,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            color: Colors.black.withOpacity(
+                                              0.05,
+                                            ),
+                                            blurRadius: 5,
+                                            offset: const Offset(0, 2),
+                                          ),
+                                        ],
+                                      ),
+                                      child: Text(
+                                        message.text,
+                                        style: GoogleFonts.roboto(
+                                          color: Colors.black,
+                                          fontSize: 14.sp,
+                                          fontWeight: FontWeight.w400,
+                                        ),
+                                      ),
+                                    ),
+                                    SizedBox(height: 4.h),
+                                    Obx(
+                                      () => Text(
+                                        message.timeAgo.value,
+                                        style: GoogleFonts.roboto(
+                                          color: Colors.grey[500],
+                                          fontSize: 11.sp,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                     ),
-                  ),
-                ),
-                SizedBox(height: 4.h),
-                // Show the time the message was sent
-                Obx(() => Text(
-                  message.timeAgo.value,
-                  style: GoogleFonts.roboto(
-                    color: Colors.grey[500],
-                    fontSize: 11.sp,
-                  ),
-                )),
-              ],
-            ),
+                  );
+                },
+              );
+            }),
           ),
 
-          // Show sender's avatar (right side for user)
-          if (message.isUser)
-            Padding(
-              padding: EdgeInsets.only(left: 8.w),
-              child: CircleAvatar(
-                radius: 20.r,
-                backgroundImage: message.userAvatar != null
-                    ? NetworkImage(message.userAvatar!)
-                    : NetworkImage('https://via.placeholder.com/40'), // Default user avatar
-                backgroundColor: Colors.grey[300],
-                child: message.userAvatar == null
-                    ? const Icon(Icons.person, color: Colors.white, size: 20)
-                    : null,
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTypingIndicator() {
-    return Padding(
-      padding: EdgeInsets.all(16.w),
-      child: Row(
-        children: [
-          CircleAvatar(
-            radius: 20.r,
-            backgroundColor: Colors.grey[800],
-            child: Icon(Icons.person, color: Colors.white, size: 20.sp),
+          // Typing indicator (reactive)
+          Obx(
+            () => controller.isTyping.value
+                ? Padding(
+                    padding: EdgeInsets.all(16.w),
+                    child: Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 20.r,
+                          backgroundColor: Colors.grey[800],
+                          child: Icon(
+                            Icons.person,
+                            color: Colors.white,
+                            size: 20.sp,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: 12.w,
+                            vertical: 10.h,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(20.r),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: List.generate(3, (i) {
+                              return Padding(
+                                padding: EdgeInsets.symmetric(horizontal: 4.w),
+                                child: TweenAnimationBuilder<double>(
+                                  duration: const Duration(milliseconds: 600),
+                                  tween: Tween(begin: 0.0, end: 1.0),
+                                  builder: (context, value, child) {
+                                    return Transform.translate(
+                                      offset: Offset(0, -2 * value),
+                                      child: Container(
+                                        width: 6.w,
+                                        height: 6.w,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey[400],
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              );
+                            }),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : const SizedBox.shrink(),
           ),
-          SizedBox(width: 8.w),
+
+          // Message input (inline)
           Container(
-            padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 10.h),
+            padding: EdgeInsets.all(16.w),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(20.r),
-            ),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _buildTypingDot(0),
-                SizedBox(width: 4.w),
-                _buildTypingDot(1),
-                SizedBox(width: 4.w),
-                _buildTypingDot(2),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.05),
+                  blurRadius: 10,
+                  offset: const Offset(0, -2),
+                ),
               ],
             ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildTypingDot(int index) {
-    return TweenAnimationBuilder<double>(
-      duration: Duration(milliseconds: 600),
-      tween: Tween(begin: 0.0, end: 1.0),
-      builder: (context, value, child) {
-        return Transform.translate(
-          offset: Offset(0, -2 * value),
-          child: Container(
-            width: 6.w,
-            height: 6.w,
-            decoration: BoxDecoration(
-              color: Colors.grey[400],
-              shape: BoxShape.circle,
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildMessageInput() {
-    return Container(
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 10,
-            offset: Offset(0, -2),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        child: Row(
-          children: [
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.grey[100],
-                  borderRadius: BorderRadius.circular(25.r),
-                ),
-                child: TextField(
-                  controller: controller.messageController,
-                  style: GoogleFonts.roboto(fontSize: 14.sp),
-                  decoration: InputDecoration(
-                    hintText: 'Type here...',
-                    hintStyle: GoogleFonts.roboto(
-                      color: Colors.grey[400],
-                      fontSize: 14.sp,
-                    ),
-                    border: InputBorder.none,
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 16.w,
-                      vertical: 12.h,
+            child: SafeArea(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        color: Colors.grey[100],
+                        borderRadius: BorderRadius.circular(25.r),
+                      ),
+                      child: TextField(
+                        controller: controller.messageController,
+                        style: GoogleFonts.roboto(fontSize: 14.sp),
+                        decoration: InputDecoration(
+                          hintText: 'Type here...',
+                          hintStyle: GoogleFonts.roboto(
+                            color: Colors.grey[400],
+                            fontSize: 14.sp,
+                          ),
+                          border: InputBorder.none,
+                          contentPadding: EdgeInsets.symmetric(
+                            horizontal: 16.w,
+                            vertical: 12.h,
+                          ),
+                        ),
+                        onSubmitted: (_) => controller.sendMessage(),
+                      ),
                     ),
                   ),
-                  onSubmitted: (_) => controller.sendMessage(),
-                ),
+                  SizedBox(width: 8.w),
+                  GestureDetector(
+                    onTap: controller.sendMessage,
+                    child: Container(
+                      width: 50.w,
+                      height: 50.w,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFEF2A39),
+                        borderRadius: BorderRadius.all(Radius.circular(30.r)),
+                      ),
+                      child: ImageIcon(
+                        const AssetImage('assets/images/arrow.png'),
+                        color: Colors.white,
+                        size: 20.sp,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-            SizedBox(width: 8.w),
-            GestureDetector(
-              onTap: controller.sendMessage,
-              child: Container(
-                width: 50.w,
-                height: 50.w,
-                decoration: BoxDecoration(
-                  color: Color(0xFFEF2A39),
-                  borderRadius: BorderRadius.all(Radius.circular(30.r)),
-                ),
-                child: ImageIcon(
-                  AssetImage('assets/images/arrow.png'),
-                  color: Colors.white,
-                  size: 20.sp,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
