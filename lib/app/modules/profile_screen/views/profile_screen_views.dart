@@ -10,13 +10,13 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:    Color(0xFFEF2A39),
+      backgroundColor: Color(0xFFEF2A39),
       body: SingleChildScrollView(
         child: Column(
           children: [
             // Header with gradient and profile image
             Container(
-              height: 250.h,
+              height: 130.h,
               width: double.infinity,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
@@ -39,8 +39,8 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                 children: [
                   // Left image (positioned on the left side)
                   Positioned(
-                    left: 0,  // Adjust the position as needed
-                    top: 80,   // Adjust the vertical position as needed
+                    left: 0, // Adjust the position as needed
+                    top: 20, // Adjust the vertical position as needed
                     child: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         Colors.black.withOpacity(0.2),
@@ -48,14 +48,14 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                       ),
                       child: Image.asset(
                         'assets/images/left.png',
-                         // Set height if needed
+                        // Set height if needed
                       ),
                     ),
                   ),
                   // Right image (positioned on the right side)
                   Positioned(
-                    right: 0,  // Adjust the position as needed
-                    top: 90,
+                    right: 0, // Adjust the position as needed
+                    top: 20,
                     child: ColorFiltered(
                       colorFilter: ColorFilter.mode(
                         Colors.black.withOpacity(0.2),
@@ -70,8 +70,8 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                   ),
                   // Row with icons (positioned at the top of the screen)
                   Positioned(
-                    top: 60.w, // Adjust the vertical position as needed
-                    left: 16.w,  // Adjust left padding for the back icon
+                    top: 20.w, // Adjust the vertical position as needed
+                    left: 16.w, // Adjust left padding for the back icon
                     right: 16.w, // Adjust right padding for the settings icon
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -81,45 +81,16 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                           color: Colors.white,
                           size: 28.sp,
                         ),
-                        Icon(
-                          Icons.settings,
-                          color: Colors.white,
-                          size: 28.sp,
-                        ),
+                        Icon(Icons.settings, color: Colors.white, size: 28.sp),
                       ],
                     ),
                   ),
                 ],
               ),
-
-
             ),
 
-            // Expanded(
-            //   child: SafeArea(
-            //     child: Column(
-            //       children: [
-            //         // Top navigation
-            //
-            //         SizedBox(height: 20.h),
-            //        // Profile image
-            //         CircleAvatar(
-            //           radius: 50.r,
-            //           backgroundColor: Colors.white,
-            //           child: CircleAvatar(
-            //             radius: 46.r,
-            //             backgroundImage: AssetImage(
-            //               'assets/images/ic_header_image.png',
-            //             ),
-            //           ),
-            //         ),
-            //       ],
-            //     ),
-            //   ),
-            // ),
-
-
             
+
             // Main content
             Container(
               width: double.infinity,
@@ -138,15 +109,70 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(height: 20.h),
-                    // Name field
+                    Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                       
+                        Container(
+                          width: double.infinity,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(34.r),
+                              topRight: Radius.circular(34.r),
+                            ),
+                          ),
+                          child: Padding(
+                            padding: EdgeInsets.all(20.w),
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(
+                                  height: 30.h,
+                                ), 
+                              ],
+                            ),
+                          ),
+                        ),
 
+                        // 🧍‍♂️ Profile image - container-এর উপরে overlapping
+                        Positioned(
+                          top: -80.h, // Container-এর বাইরে সামান্য উপরে থাকবে
+                          left: 0,
+                          right: 0,
+                          child: Center(
+                            child: Container(
+                              width: 100.w,
+                              height: 100.h,
+                              decoration: BoxDecoration(
+                                border: Border.all(
+                                  color: const Color(0xFFEF2A39), // লাল border
+                                  width: 3.w,
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  15.r,
+                                ), // corner radius 15
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(12.r),
+                                child: Image.network(
+                                  'https://i.pravatar.cc/150?img=5', // প্রোফাইল ছবি
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    
+
+                    // Name field
                     Container(
                       width: double.infinity,
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           TextFormField(
                             initialValue: 'Sophia Patel',
                             keyboardType: TextInputType.emailAddress,
@@ -159,14 +185,16 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                               labelText: "Name",
                               labelStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
 
                               hintText: 'Enter your name',
                               hintStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
                               filled: true,
                               fillColor: Colors.grey[50],
                               border: OutlineInputBorder(
@@ -207,7 +235,6 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           TextFormField(
                             initialValue: 'sophiapatel@gmail.com',
                             keyboardType: TextInputType.emailAddress,
@@ -220,14 +247,16 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                               labelText: "Email",
                               labelStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
 
                               hintText: 'Enter your email address',
                               hintStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
                               filled: true,
                               fillColor: Colors.grey[50],
                               border: OutlineInputBorder(
@@ -268,9 +297,9 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           TextFormField(
-                            initialValue: '123 Main St Apartment 4A,New York, NY ',
+                            initialValue:
+                                '123 Main St Apartment 4A,New York, NY ',
                             keyboardType: TextInputType.emailAddress,
                             style: GoogleFonts.roboto(
                               fontSize: 18.sp,
@@ -281,14 +310,16 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                               labelText: "Delivery address",
                               labelStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
 
                               hintText: 'Enter your address',
                               hintStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
                               filled: true,
                               fillColor: Colors.grey[50],
                               border: OutlineInputBorder(
@@ -322,7 +353,6 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                       ),
                     ),
 
-
                     SizedBox(height: 25.h),
                     // Password field
                     Container(
@@ -330,7 +360,6 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           TextFormField(
                             initialValue: '********',
                             keyboardType: TextInputType.emailAddress,
@@ -343,14 +372,16 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                               labelText: "password ",
                               labelStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
 
                               hintText: 'Enter your password',
                               hintStyle: GoogleFonts.roboto(
                                 fontSize: 16.sp,
-                                color:Color(0xFF808080),
-                                fontWeight: FontWeight.w500,),
+                                color: Color(0xFF808080),
+                                fontWeight: FontWeight.w500,
+                              ),
                               filled: true,
                               fillColor: Colors.grey[50],
                               border: OutlineInputBorder(
@@ -385,12 +416,10 @@ class ProfileScreenViews extends GetView<ProfileScreenController> {
                     ),
                     SizedBox(height: 20.h),
 
-
-                   Padding(
-
-                     padding: const EdgeInsets.only(left: 12.0,right: 12),
-                     child: Divider(color: Color(0xffE8E8E8), height: 3.h,),
-                   ),
+                    Padding(
+                      padding: const EdgeInsets.only(left: 12.0, right: 12),
+                      child: Divider(color: Color(0xffE8E8E8), height: 3.h),
+                    ),
 
                     SizedBox(height: 32.h),
                     // Menu items

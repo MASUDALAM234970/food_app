@@ -9,11 +9,12 @@ Widget buildFoodCard(FoodItem item, HomeScreenController controller) {
   return SizedBox(
     child: Container(
       decoration: BoxDecoration(
+        
         color: Colors.white,
         borderRadius: BorderRadius.circular(15.r),
         boxShadow: [
           BoxShadow(
-            color: Colors.grey.withOpacity(0.1),
+            color: Colors.grey.withOpacity(0.3),
             spreadRadius: 1,
             blurRadius: 5,
             offset: const Offset(0, 2),

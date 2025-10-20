@@ -8,7 +8,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 Widget buildCategories(HomeScreenController c) {
   return SizedBox(
-    height: 60,
+    height: 40,
     child: ListView.separated(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -21,9 +21,9 @@ Widget buildCategories(HomeScreenController c) {
           return GestureDetector(
             onTap: () => c.selectCategory(index),
             child: Container(
-              height: 50.h,
+              // height: 50.h,
               margin: const EdgeInsets.only(right: 15),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
               decoration: BoxDecoration(
                 color: isSelected ? const Color(0xFFEF2A39) : Colors.grey[200],
                 borderRadius: BorderRadius.circular(20.r),

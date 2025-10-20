@@ -58,9 +58,12 @@ class CustomerSupportView extends GetView<CustomerSupportController> {
 
   Widget _buildMessageBubble(MessageModel message) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 16.h),
+      padding: EdgeInsets.only(bottom: 8.h),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisAlignment: message.isUser
+              ? MainAxisAlignment.end
+              : MainAxisAlignment.start,
         children: [
           // Show receiver's avatar (left side for support)
           if (!message.isUser)
@@ -246,9 +249,9 @@ class CustomerSupportView extends GetView<CustomerSupportController> {
                   borderRadius: BorderRadius.all(Radius.circular(30.r)),
                 ),
                 child: ImageIcon(
-                  AssetImage('assets/images/arrow.png'),
+                  AssetImage('assets/icons/circle.png'),
                   color: Colors.white,
-                  size: 20.sp,
+                  size: 10.sp,
                 ),
               ),
             ),

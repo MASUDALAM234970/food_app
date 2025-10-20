@@ -23,7 +23,7 @@ class HomeScreenView extends GetView<HomeScreenController> {
       body: Container(
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(17.sp),
+          // borderRadius: BorderRadius.circular(17.sp),
         ),
         child: Column(
           children: [
